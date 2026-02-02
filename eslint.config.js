@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import noAlert from './eslint-rules/no-alert.js'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -19,8 +20,20 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+      plugins: {
+      custom: {
+        rules: {
+          'no-alert': noAlert,
+        },
+      },
+    },
      rules: {
-      'no-console': 'error',
+      // 'no-console': 'error',
+      'react-hooks/rules-of-hooks': 'error',
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'no-alert':'warn',
+
     },
   },
 ])
